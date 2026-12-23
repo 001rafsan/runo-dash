@@ -57,7 +57,7 @@ export function start(o) {
     beast.position.set(0, 0, 9); A.countdown().then(() => { started = true; });
   }
   const hudDraw = () => { const tl = quick ? Math.max(0, 60 - t0) : null; A.hud(`<b>দূরত্ব <i>${bn(Math.floor(dist))}</i> মি</b><b>কয়েন <i>${bn(got)}</i></b>${tl != null ? `<b>সময় <i>${bn(Math.ceil(tl))}</i></b>` : ''}${magnet > 0 ? '<b>চুম্বক</b>' : ''}${shield > 0 ? '<b>ঢাল</b>' : ''}<b>সেরা <i>${bn(best)}</i></b>`); };
-  function crash(why) { if (shield > 0) { shield = 0; o.sfx?.hit?.(); A.toast('ঢাল বাঁচিয়ে দিল!'); return false; } alive = false; o.sfx?.boom?.(); A.big(why === 'beast' ? 'ধরা!' : 'ধপাস!', 900); return true; }
+  function crash(why) { if (shield > 0) { shield = 0; o.sfx?.hit?.(3); A.toast('ঢাল বাঁচিয়ে দিল!'); return false; } alive = false; o.sfx?.boom?.(); A.big(why === 'beast' ? 'ধরা!' : 'ধপাস!', 900); return true; }
   function finish() {
     over = true; const score = Math.floor(dist) + got * 10; if (score > best) { best = score; localStorage.setItem(key, best); }
     // the other runners' runs today (bots), to beat
