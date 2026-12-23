@@ -1,0 +1,7 @@
+{
+  "appId": "io.github.rafsan.runodash",
+  "appName": "RUNO Bondour",
+  "webDir": "app-dist",
+  "android": { "backgroundColor": "#000000", "allowMixedContent": false },
+  "server": { "androidScheme": "https", "url": "https://001rafsan.github.io/runo-dash/", "errorPath": "offline.html" }
+}
