@@ -5,7 +5,7 @@ const KEY = { 5: 'jungle', 6: 'inferno', 7: 'japan' }, menu = import.meta.glob('
 export const modes = WORLDS.map(w => w.n);
 export const show = { home: 'বনদৌড়', label: 'পথ:', level: 'ধরন', list: Object.fromEntries(WORLDS.map(({ n, ride: name }) => [n, { name, img: pic(KEY[n] + '.webp'), film: pic(KEY[n] + '.mp4') }])), cars: [] };
 let code = null; const load = () => code ??= import('./dgame.js').catch(e => { code = null; throw e; });
-export const early = () => { load().catch(() => {}); };
+export const early = m => { load().then(g => g.warm?.(KEY[m])).catch(() => {}); };
 const small = matchMedia('(hover: none), (pointer: coarse)').matches && (navigator.deviceMemory || 4) < 6 || navigator.deviceMemory < 4;
 let slot = null, inside = false, window_ = null; const wake = () => {}, rest = () => {}; // behind the menu the full-HD film goes on; the finished world sleeps until the click
 function drop() { const s = slot; slot = null; if (s) { s.live = false; s.game?.stop(); s.game = null; } }
@@ -14,7 +14,7 @@ function build(o) {
   s.job = load().then(g => s.live ? g.game(o, { key: KEY[o.mode] || 'jungle', park: true, alive: () => s.live, hurry: () => s.hurry, progress: v => { s.v = v; s.on?.(v); } }) : null).then(g => { if (!s.live) { g?.stop(); return null; } s.game = g; setTimeout(wake, 30); return g; }); s.job.catch(() => { if (slot === s) slot = null; }); return s;
 }
 if (import.meta.env.DEV) globalThis.slot_ = () => slot;
-export const preload = (m, o) => { if (inside) return; if (small || !o) load().catch(() => {}); else if (build(o).game) wake(); };
+export const preload = (m, o) => { if (inside) return; if (!small && o) build(o).job.catch(() => {}); load().then(q => q.warm?.(KEY[m])).catch(() => {}).then(() => o?.show?.free(m)); }; // the menu's film comes after the game's own files
 export function open(o) { const s = build(o); inside = s.hurry = true; if (s.game) { s.in = true; s.game.enter(o); } }
 export function start(o) {
   let live = true; const s = build(o), S = o.show; inside = s.hurry = true; const go = g => { if (!live || !g) return; if (!s.in) { s.in = true; g.enter(o); } g.begin(); S?.leave(); };
