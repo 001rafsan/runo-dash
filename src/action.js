@@ -7,7 +7,7 @@ export const show = { home: 'বনদৌড়', label: 'পথ:', level: 'ধ�
 let code = null; const load = () => code ??= import('./dgame.js').catch(e => { code = null; throw e; });
 export const early = () => { load().catch(() => {}); };
 const small = matchMedia('(hover: none), (pointer: coarse)').matches && (navigator.deviceMemory || 4) < 6 || navigator.deviceMemory < 4;
-let slot = null, inside = false, window_ = null; const wake = () => { if (inside || !window_?.on || document.body.classList.contains('login-on')) return; if (slot?.game?.attract?.(true)) window_.awake(true); }, rest = () => { if (!inside) slot?.game?.attract?.(false); };
+let slot = null, inside = false, window_ = null; const wake = () => {}, rest = () => {}; // behind the menu the full-HD film goes on; the finished world sleeps until the click
 function drop() { const s = slot; slot = null; if (s) { s.live = false; s.game?.stop(); s.game = null; } }
 function build(o) {
   if (o.show && !window_) { window_ = o.show; window_.hook = v => v ? wake() : rest(); } const k = String(o.mode); if (slot?.k === k) return slot; drop(); const s = slot = { k, live: true, hurry: false, v: 0, on: null, game: null };
